@@ -8,40 +8,31 @@ namespace LottoTryDataJob.Lib
 {
     public class LottoDailyGrand : LottoBase
     {
-        public LottoDailyGrand(LottoDb lottoDbContext) : base(lottoDbContext)
+        public LottoDailyGrand(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
-            Driver.Url = "https://www.playnow.com/lottery/daily-grand-winning-numbers/";
+            NavigateToPlayNow("https://www.playnow.com/lottery/daily-grand-winning-numbers/");
+            var permission = CheckGeolocationPermission();
         }
 
         private string searchDrawDate()
         {
-            var tds = Driver.FindElements(By.ClassName("product-date-picker__draw-date"));
-            var txt = tds.First().Text;
-            var ta = txt.Split(',');
-            var year = ta[2];
-            var da = ta[1].Split();
-            var mon = DicDateShort3[da[1].ToUpper()];
-            var day = da[2];
-            var dat = $"{year}-{mon}-{day}";
-            return dat;
-
+            var dat = WaitForDrawDateElement("r-ueyrd6");
+            var arr = dat.Text.Split();
+            var da = arr[3] + '-' + DicDateShort3[arr[1].ToUpper()] + "-" + arr[2].Trim(',');
+            return da;
         }
 
         private List<string> searchDrawNumbers()
         {
-            List<string> numbers = new List<string>();
-            var td = Driver.FindElements(By.ClassName("product-winning-numbers__numbers-list")).First();
-            var lis = td.FindElements(By.TagName( "li"));
-            foreach (var li in lis)
+            List<string> NList = new List<string>();
+            var list = WaitForDrawDateElements("r-nwxazl"); // Driver.FindElements(By.ClassName("r-nwxazl"));
+            foreach (var lst in list.Take(8))
             {
-                numbers.Add(li.Text);
+                NList.Add(lst.Text);
             }
-
-            var grand = Driver.FindElements(By.ClassName("product-winning-numbers__bonus-number_dgrd")).First();
-            numbers.Add(grand.Text);
-            return numbers;
-
+            return NList;
         }
+
 
         internal override void InsertDb()
         {

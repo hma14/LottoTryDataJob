@@ -9,7 +9,7 @@ namespace LottoTryDataJob.Lib
 {
     public class LottoPowerBall : LottoBase
     {
-        public LottoPowerBall(LottoDb lottoDbContext) : base(lottoDbContext)
+        public LottoPowerBall(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             Driver.Url = "https://www.powerball.com/";           
         }

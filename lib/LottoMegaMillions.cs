@@ -11,7 +11,7 @@ namespace LottoTryDataJob.Lib
 {
     public class LottoMegaMillions : LottoBase
     {
-        public LottoMegaMillions(LottoDb lottoDbContext) : base(lottoDbContext)
+        public LottoMegaMillions(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             Driver.Url = "http://www.megamillions.com";           
         }

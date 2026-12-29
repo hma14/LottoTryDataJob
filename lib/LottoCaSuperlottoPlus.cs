@@ -9,7 +9,7 @@ namespace LottoTryDataJob.Lib
 {
     public class LottoCaSuperlottoPlus : LottoBase
     {
-        public LottoCaSuperlottoPlus(LottoDb lottoDbContext) : base(lottoDbContext)
+        public LottoCaSuperlottoPlus(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             Driver.Url = "https://www.calottery.com/draw-games/superlotto-plus";           
         }

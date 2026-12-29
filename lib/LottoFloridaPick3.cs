@@ -10,7 +10,7 @@ namespace LottoTryDataJob.Lib
 {
     public class LottoFloridaPick3 : LottoBase
     {
-        public LottoFloridaPick3(LottoDb lottoDbContext) : base(lottoDbContext)
+        public LottoFloridaPick3(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             Driver.Url = "https://floridalottery.com/games/draw-games/pick-3";           
         }

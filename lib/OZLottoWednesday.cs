@@ -9,7 +9,7 @@ namespace LottoTryDataJob.Lib
 {
     public class OZLottoWednesday : LottoBase
     {
-        public OZLottoWednesday(LottoDb lottoDbContext) : base(lottoDbContext)
+        public OZLottoWednesday(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             Driver.Url = "https://www.ozlotteries.com/wednesday-lotto/results";           
         }

@@ -45,7 +45,7 @@ var connectionString = $"{baseConn} Password={password}";
 
 
 // Add DbContext
-builder.Services.AddDbContext<LottoDb>(options =>
+builder.Services.AddDbContext<LottoDbContext>(options =>
     options.UseSqlServer(connectionString)); // Ensure Microsoft.EntityFrameworkCore.SqlServer package is installed
 
 // ✅ Add required services

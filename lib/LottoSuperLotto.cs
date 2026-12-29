@@ -8,7 +8,7 @@ namespace LottoTryDataJob.Lib
 {
     public class LottoSuperLotto : LottoBase
     {
-        public LottoSuperLotto(LottoDb lottoDbContext) : base(lottoDbContext)
+        public LottoSuperLotto(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             string url = "http://www.lottery.gov.cn/dlt/";
             Driver.Navigate().GoToUrl(url);

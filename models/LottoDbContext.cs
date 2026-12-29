@@ -6,9 +6,9 @@ namespace LottoTryDataJob
     using Microsoft.EntityFrameworkCore;
     using SeleniumLottoDataApp;
 
-    public partial class LottoDb : DbContext
+    public partial class LottoDbContext : DbContext
     {
-        public LottoDb(DbContextOptions<LottoDb> options)
+        public LottoDbContext(DbContextOptions<LottoDbContext> options)
             : base(options)
         {
         }

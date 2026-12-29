@@ -9,7 +9,7 @@ namespace LottoTryDataJob.Lib
 {
     public class LottoColorado : LottoBase
     {
-        public LottoColorado(LottoDb lottoDbContext) : base(lottoDbContext)
+        public LottoColorado(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             string url = "https://www.coloradolottery.com/en/games/lotto/";
             Driver.Navigate().GoToUrl(url);       

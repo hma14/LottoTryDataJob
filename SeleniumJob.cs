@@ -9,9 +9,9 @@ namespace LottoTryDataJob
     using Microsoft.Extensions.Logging;
     using SeleniumLottoDataApp;
 
-    public class SeleniumJob(LottoDb context, ILogger<SeleniumJob> logger) // Converted to primary constructor
+    public class SeleniumJob(LottoDbContext context, ILogger<SeleniumJob> logger) // Converted to primary constructor
     {
-        private readonly LottoDb _context = context;
+        private readonly LottoDbContext _context = context;
         private readonly ILogger<SeleniumJob> _logger = logger;
 
         public async Task RunSeleniumScraper()
@@ -20,54 +20,51 @@ namespace LottoTryDataJob
 
             try
             {
-                using (var driver = new ChromeDriver())
-                {
+              
+                LottoBase obj = new LottoFloridaPick3(_context);
+                obj.InsertDb();
 
-                    LottoBase obj = new LottoFloridaPick3(_context);
-                    obj.InsertDb();
+                obj = new LottoMAX(_context);
+                obj.InsertDb();
 
-                    obj = new LottoMAX(_context);
-                    obj.InsertDb();
+                obj = new LottoFloridaFantasy5(_context);
+                obj.InsertDb();
 
-                    obj = new LottoFloridaFantasy5(_context);
-                    obj.InsertDb();
+                obj = new LottoFloridaLotto(_context);
+                obj.InsertDb();
 
-                    obj = new LottoFloridaLotto(_context);
-                    obj.InsertDb();
+                obj = new LottoBC49(_context);
+                obj.InsertDb();
 
-                    obj = new LottoBC49(_context);
-                    obj.InsertDb();
+                obj = new Lottery649(_context);
+                obj.InsertDb();
 
-                    obj = new Lottery649(_context);
-                    obj.InsertDb();
+                obj = new LottoPowerBall(_context);
+                obj.InsertDb();
 
-                    obj = new LottoPowerBall(_context);
-                    obj.InsertDb();
+                obj = new LottoMegaMillions(_context);
+                obj.InsertDb();                   
 
-                    obj = new LottoMegaMillions(_context);
-                    obj.InsertDb();                   
-
-                    obj = new LottoGermanLotto(_context);
-                    obj.InsertDb();
+                obj = new LottoGermanLotto(_context);
+                obj.InsertDb();
                 
 
-                    obj = new LottoEuroMillions(_context);
-                    obj.InsertDb();
+                obj = new LottoEuroMillions(_context);
+                obj.InsertDb();
 
-                    obj = new LottoEuroJackpot(_context);
-                    obj.InsertDb();
+                obj = new LottoEuroJackpot(_context);
+                obj.InsertDb();
 
-                    //obj = new LottoConnecticutLotto(_context);
-                    //obj.InsertDb();
-
-
-                    obj = new LottoColorado(_context);
-                    obj.InsertDb();
+                //obj = new LottoConnecticutLotto(_context);
+                //obj.InsertDb();
 
 
-                    obj.CloseDriver();
+                obj = new LottoColorado(_context);
+                obj.InsertDb();
 
-                }
+
+                obj.CloseDriver();
+
             }
             catch (Exception ex)
             {

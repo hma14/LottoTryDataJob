@@ -12,15 +12,17 @@ namespace LottoTryDataJob.Lib
 {
     public class LottoMAX : LottoBase
     {
-        public LottoMAX(LottoDb context) : base(context)
+        public LottoMAX(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
-            Driver.Url = "https://www.playnow.com/lottery/lotto-max-winning-numbers/";
+            NavigateToPlayNow("https://www.playnow.com/lottery/lotto-max-winning-numbers");
+            var permission = CheckGeolocationPermission();
+
         }
 
         private string searchDrawDate()
         {
-            var dat = Driver.FindElements(By.ClassName("product-date-picker__draw-date"));
-            var arr = dat[0].Text.Split();
+            var dat = WaitForDrawDateElement("r-ueyrd6");
+            var arr = dat.Text.Split();
             var da = arr[3] + '-' + DicDateShort3[arr[1].ToUpper()] + "-" + arr[2].Trim(',');
             return da;
         }
@@ -28,17 +30,15 @@ namespace LottoTryDataJob.Lib
         private List<string> searchDrawNumbers()
         {
             List<string> NList = new List<string>();
-            var list = Driver.FindElements(By.ClassName("product-winning-numbers__number_lmax"));
-            foreach (var lst in list)
+            var list = WaitForDrawDateElements("r-nwxazl"); // Driver.FindElements(By.ClassName("r-nwxazl"));
+            foreach (var lst in list.Take(8))
             {
                 NList.Add(lst.Text);
             }
-            var list2 = Driver.FindElements(By.ClassName("product-winning-numbers__bonus-number_lmax"));
-            if (list2 == null || !list2.Any())
-                return null;
-            NList.Add(list2[0].Text);
+
             return NList;
         }
+
 
         internal override void InsertDb()
         {

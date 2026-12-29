@@ -9,7 +9,7 @@ namespace LottoTryDataJob.Lib
 {
     public class LottoSevenLotto : LottoBase
     {
-        public LottoSevenLotto(LottoDb lottoDbContext) : base(lottoDbContext)
+        public LottoSevenLotto(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             Driver.Url = "http://www.zhcw.com/kaijiang/zhcw_qlc_index.html";           
         }

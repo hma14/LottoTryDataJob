@@ -8,7 +8,7 @@ namespace LottoTryDataJob.Lib
 {
     public class LottoTexasCashFive : LottoBase
     {
-        public LottoTexasCashFive(LottoDb lottoDbContext) : base(lottoDbContext)
+        public LottoTexasCashFive(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             Driver.Url = "https://www.lotteryusa.com/texas/cash-5/";
         }

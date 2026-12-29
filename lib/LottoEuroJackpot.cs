@@ -9,7 +9,7 @@ namespace LottoTryDataJob.Lib
 {
     public class LottoEuroJackpot : LottoBase
     {
-        public LottoEuroJackpot(LottoDb lottoDbContext) : base(lottoDbContext)
+        public LottoEuroJackpot(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             Driver.Url = "http://www.euro-millions.com/eurojackpot-results.asp";           
         }
