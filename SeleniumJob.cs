@@ -20,7 +20,7 @@ namespace LottoTryDataJob
 
             try
             {
-              
+
                 LottoBase obj = new LottoFloridaPick3(_context);
                 obj.InsertDb();
 

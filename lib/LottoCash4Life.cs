@@ -13,7 +13,7 @@ namespace LottoTryDataJob.Lib
     {
         public LottoCash4Life(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
-            Driver.Url = "https://www.flalottery.com/cash4Life";
+            NavigateToPlayNow("https://www.flalottery.com/cash4Life");
            
         }
 

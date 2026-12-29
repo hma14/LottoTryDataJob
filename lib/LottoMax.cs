@@ -15,6 +15,7 @@ namespace LottoTryDataJob.Lib
         public LottoMAX(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             NavigateToPlayNow("https://www.playnow.com/lottery/lotto-max-winning-numbers");
+            TriggerEnableLocation("wl-bootstrap-button");
             var permission = CheckGeolocationPermission();
 
         }

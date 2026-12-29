@@ -11,7 +11,7 @@ namespace LottoTryDataJob.Lib
     {
         public LottoEuroJackpot(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
-            Driver.Url = "http://www.euro-millions.com/eurojackpot-results.asp";           
+            NavigateToPlayNow("http://www.euro-millions.com/eurojackpot-results.asp");           
         }
 
         private string searchDrawDate()

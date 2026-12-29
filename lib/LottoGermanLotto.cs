@@ -12,7 +12,7 @@ namespace LottoTryDataJob.Lib
     {
         public LottoGermanLotto(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
-            Driver.Url = "http://www.lotto.net/german-lotto/results";
+            NavigateToPlayNow("http://www.lotto.net/german-lotto/results");
         }
 
         private string searchDrawDate()

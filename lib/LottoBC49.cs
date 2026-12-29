@@ -17,12 +17,13 @@ namespace LottoTryDataJob.Lib
         public LottoBC49(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             NavigateToPlayNow("https://www.playnow.com/lottery/bc-49-winning-numbers/");
+            TriggerEnableLocation("wl-bootstrap-button");
             var permission = CheckGeolocationPermission();
         }
 
         private string searchDrawDate()
         {
-            var dat = WaitForDrawDateElement("r-ueyrd6");
+            var dat =  WaitForDrawDateElement("r-ueyrd6");
             var arr = dat.Text.Split();
             var da = arr[3] + '-' + DicDateShort3[arr[1].ToUpper()] + "-" + arr[2].Trim(',');
             return da;

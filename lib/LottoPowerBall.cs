@@ -11,7 +11,7 @@ namespace LottoTryDataJob.Lib
     {
         public LottoPowerBall(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
-            Driver.Url = "https://www.powerball.com/";           
+            NavigateToPlayNow("https://www.powerball.com/");           
         }
 
         private string searchDrawDate()

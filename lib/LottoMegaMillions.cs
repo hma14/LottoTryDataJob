@@ -13,7 +13,7 @@ namespace LottoTryDataJob.Lib
     {
         public LottoMegaMillions(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
-            Driver.Url = "http://www.megamillions.com";           
+            NavigateToPlayNow("http://www.megamillions.com");           
         }
 
         private string searchDrawDate()

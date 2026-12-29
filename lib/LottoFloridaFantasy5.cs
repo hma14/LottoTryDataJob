@@ -12,20 +12,21 @@ namespace LottoTryDataJob.Lib
         public string Numbers { get; set; }
         public LottoFloridaFantasy5(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
-            Driver.Url = "http://flalottery.com/fantasy5";
+            NavigateToPlayNow("https://floridalottery.com/games/draw-games/fantasy5");
            
         }
 
         private string searchDrawDate()
         {
             //Driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(60);
-            var ps = Driver.FindElements(By.ClassName("draw-date--fantasy5"));
+            var ps = WaitForDrawDateElements("draw-date--fantasy5"); 
             
             string da = string.Empty;
             try
             {
                 // Evening 
                 var txt = ps[1].Text;
+                
                 txt = txt.Replace(",", "");
                 var arr = txt.Split();
                 da = arr[3] + '-' + DicDateShort2[arr[1]] + "-" + arr[2];

@@ -1,4 +1,5 @@
 ﻿using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,16 +12,17 @@ namespace LottoTryDataJob.Lib
     {
         public LottoColorado(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
-            string url = "https://www.coloradolottery.com/en/games/lotto/";
-            Driver.Navigate().GoToUrl(url);       
+            NavigateToPlayNow("https://www.coloradolottery.com/en/games/lotto/");
         }
 
         private string searchDrawDate()
         {
-            var cls = Driver.FindElement(By.ClassName("drawDate"));
+            //var cls = Driver.FindElements(By.ClassName("drawDate"));
+
+            var cls = WaitForDrawDateElements("drawDate");
             int year = DateTime.Now.Year;
-            var arr = cls.Text.Trim().Split();
-            var month = DicDateShort[arr[1]];
+            var arr = cls[0].Text.Trim().Split();
+            var month = DicDate[arr[1]];
             var day = arr[2];
             var dat = $"{year}-{month}-{day}";
             return dat;

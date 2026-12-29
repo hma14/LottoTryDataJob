@@ -46,12 +46,8 @@
             // Do not combine long implicit waits with explicit waits.
             Driver.Manage().Timeouts().ImplicitWait = TimeSpan.Zero;
 
-            Driver.Manage().Timeouts().PageLoad =
-                TimeSpan.FromSeconds(60);
-
-            Driver.Manage().Timeouts().AsynchronousJavaScript =
-                TimeSpan.FromSeconds(30);
-
+            
+#if false
             // Grant geolocation permission first.
             ((IJavaScriptExecutor)Driver).ExecuteScript(
                "navigator.permissions.query({name: 'geolocation'}).then(console.log);"
@@ -62,7 +58,7 @@
             var wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(120));
 
             TriggerEnableLocation("wl-bootstrap-button");
-
+#endif
 
         }
 
@@ -104,7 +100,7 @@
         {
             var wait = new WebDriverWait(
                 Driver,
-                TimeSpan.FromSeconds(120)
+                TimeSpan.FromSeconds(240)
             );
 
             return wait.Until(d =>
@@ -176,6 +172,15 @@
 
         public void TriggerEnableLocation(string className)
         {
+            // Grant geolocation permission first.
+            ((IJavaScriptExecutor)Driver).ExecuteScript(
+               "navigator.permissions.query({name: 'geolocation'}).then(console.log);"
+            );
+
+            // Now navigate to PlayNow.
+            //Driver.Navigate().GoToUrl("https://www.playnow.com");
+            //var wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(120));
+
             //var buttons = Driver.FindElements(By.ClassName(className));
             var buttons = WaitForDrawDateElements(className);
             buttons.Last().Click();
@@ -376,64 +381,68 @@
 
 
 
-        public IDictionary DicDate = new Dictionary<string, string>  {
-                    { "January","1" },
-                    { "February","2" },
-                    { "March","3" },
-                    { "April","4" },
-                    { "May","5" },
-                    { "June","6" },
-                    { "July","7" },
-                    { "August","8" },
-                    { "September","9" },
-                    { "October","10" },
-                    { "November","11" },
-                    { "December","12" }
+        public IDictionary DicDate = new Dictionary<string, string>
+        {
+            ["January"] = "1",
+            ["February"] = "2",
+            ["March"] = "3",
+            ["April"] = "4",
+            ["May"] = "5",
+            ["June"] = "6",
+            ["July"] = "7",
+            ["August"] = "8",
+            ["September"] = "9",
+            ["October"] = "10",
+            ["November"] = "11",
+            ["December"] = "12"
         };
 
-        public IDictionary DicDateShort = new Dictionary<string, string>  {
-                    { "Jan","1" },
-                    { "Feb","2" },
-                    { "Mar","3" },
-                    { "Apr","4" },
-                    { "May","5" },
-                    { "Jun","6" },
-                    { "Jul","7" },
-                    { "Aug","8" },
-                    { "Sep","9" },
-                    { "Oct","10" },
-                    { "Nov","11" },
-                    { "Dec","12" }
+        public IDictionary DicDateShort = new Dictionary<string, string>
+        {
+            ["Jan"] = "1",
+            ["Feb"] = "2",
+            ["Mar"] = "3",
+            ["Apr"] = "4",
+            ["May"] = "5",
+            ["Jun"] = "6",
+            ["Jul"] = "7",
+            ["Aug"] = "8",
+            ["Sep"] = "9",
+            ["Oct"] = "10",
+            ["Nov"] = "11",
+            ["Dec"] = "12"
         };
 
-        public IDictionary DicDateShort2 = new Dictionary<string, string> {
-                    { "JAN","1" },
-                    { "FEB","2" },
-                    { "MAR","3" },
-                    { "APR","4" },
-                    { "MAY","5" },
-                    { "JUN","6" },
-                    { "JUL","7" },
-                    { "AUG","8" },
-                    { "SEP","9" },
-                    { "OCT","10" },
-                    { "NOV","11" },
-                    { "DEC","12" }
+        public IDictionary DicDateShort2 = new Dictionary<string, string>
+        {
+            ["JAN"] = "1",
+            ["FEB"] = "2",
+            ["MAR"] = "3",
+            ["APR"] = "4",
+            ["MAY"] = "5",
+            ["JUN"] = "6",
+            ["JUL"] = "7",
+            ["AUG"] = "8",
+            ["SEP"] = "9",
+            ["OCT"] = "10",
+            ["NOV"] = "11",
+            ["DEC"] = "12"
         };
 
-        public IDictionary DicDateShort3 = new Dictionary<string, string> {
-                    { "JAN","1" },
-                    { "FEB","2" },
-                    { "MAR","3" },
-                    { "APR","4" },
-                    { "MAY","5" },
-                    { "JUN","6" },
-                    { "JUL","7" },
-                    { "AUG","8" },
-                    { "SEPT","9" },
-                    { "OCT","10" },
-                    { "NOV","11" },
-                    { "DEC","12" }
+        public IDictionary DicDateShort3 = new Dictionary<string, string>
+        {
+            ["JAN"] = "1",
+            ["FEB"] = "2",
+            ["MAR"] = "3",
+            ["APR"] = "4",
+            ["MAY"] = "5",
+            ["JUN"] = "6",
+            ["JUL"] = "7",
+            ["AUG"] = "8",
+            ["SEPT"] = "9",
+            ["OCT"] = "10",
+            ["NOV"] = "11",
+            ["DEC"] = "12"
         };
     }
 }

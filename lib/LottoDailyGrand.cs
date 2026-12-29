@@ -11,6 +11,7 @@ namespace LottoTryDataJob.Lib
         public LottoDailyGrand(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
             NavigateToPlayNow("https://www.playnow.com/lottery/daily-grand-winning-numbers/");
+            TriggerEnableLocation("wl-bootstrap-button");
             var permission = CheckGeolocationPermission();
         }
 
